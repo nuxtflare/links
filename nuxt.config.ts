@@ -1,0 +1,17 @@
+import pkg from "./package.json" with { type: "json" }
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: "2026-11-22",
+  css: ["~/assets/css/main.css"],
+
+  modules: ["@nuxt/ui", "nuxtflare"],
+
+  // Enable Cloudflare edge primitives:
+  flare: {
+    workerName: "links",
+    kv: true, // Cloudflare KV distributed key-value storage
+  },
+
+  runtimeConfig: { public: { version: pkg.version } },
+})
